@@ -805,23 +805,80 @@
   .cio-grade { font-size: 14px; color: #d29922; margin-left: 6px; }
   .cio-bull { color: #3fb950; font-size: 12px; margin-top: 4px; }
   .cio-bear { color: #f85149; font-size: 12px; margin-top: 2px; }
+
+  .pg-off { display: none !important; }
+  .topnav { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 1px solid #30363d; }
+  .topnav button { background: transparent; border: 0; border-bottom: 2px solid transparent; color: #adbac7; cursor: pointer;
+                   font: inherit; font-size: 15px; padding: 8px 14px; }
+  .topnav button:hover { color: #e6edf3; }
+  .topnav button.on { color: #79c0ff; border-bottom-color: #1f6feb; font-weight: 600; }
+  .topnav button:focus-visible, .ms-btn:focus-visible { outline: 2px solid #58a6ff; outline-offset: -2px; }
+  .ms-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ms-top h2, .dt-h { margin: 0; font-size: 15px; color: #79c0ff; letter-spacing: 0; text-transform: none; }
+  .ms-btn { background: #21262d; color: #adbac7; border: 1px solid #30363d; border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .ms-btn:hover { background: #30363d; }
+  .ms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ms-grid > div { min-width: 0; }
+  .ms-hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .ms-hd b { font-size: 22px; }
+  .ms-sub { color: #8b949e; font-size: 12px; }
+  .ms-l0 { color: #79c0ff; } .ms-l1 { color: #e3b341; } .ms-l2 { color: #ff7b72; }
+  .ms-strip { display: flex; gap: 2px; height: 18px; margin: 8px 0 4px; }
+  .ms-strip i { flex: 1; border-radius: 2px; background: #1f6feb66; align-self: flex-end; height: 6px; }
+  .ms-strip i.s1 { background: #d29922; height: 12px; } .ms-strip i.s2 { background: #f85149; height: 18px; }
+  .ms-tbl td, .ms-tbl th { padding: 5px 6px; } .ms-tbl th.num { text-align: right; } .ms-tbl td.num { white-space: nowrap; }
+  .ms-why { color: #8b949e; font-size: 11.5px; }
+  .ms-list { list-style: none; } .ms-list li { padding: 5px 0; border-bottom: 1px solid #21262d; font-size: 13px; }
+  .ms-list .d { color: #7d8590; font-size: 12px; margin-right: 6px; }
+  .dt-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+  .dt-kpi span { display: block; color: #8b949e; font-size: 12px; } .dt-kpi b { font-size: 20px; }
+  .dt-bars { display: flex; gap: 2px; align-items: flex-end; height: 90px; margin: 8px 0 2px; }
+  .dt-bars > div { flex: 1; display: flex; align-items: flex-end; height: 100%; }
+  .dt-bars > div:hover i { background: #58a6ff; }
+  .dt-bars i { width: 100%; background: #1f6feb; border-radius: 3px 3px 0 0; min-height: 1px; }
+  .dt-axis { display: flex; justify-content: space-between; color: #7d8590; font-size: 11px; }
+  .dt-lim { background: #21262d; border-radius: 4px; height: 8px; margin: 4px 0 10px; } .dt-lim i { display: block; height: 8px; border-radius: 4px; background: #1f6feb; }
+  .dt-lim i.hot { background: #d29922; }
+  .dt-edit { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin: 6px 0; }
+  .dt-edit label { font-size: 12px; color: #8b949e; } .dt-edit input { display: block; width: 110px; background: #0d1117; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; padding: 5px 7px; font: inherit; }
+  .sync-warn { border: 1px solid #d29922; background: #bb800919; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+  @media (max-width: 900px) { .ms-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .layout { align-items: stretch; } .subtab-bar { flex-wrap: wrap; }
+    .main table:not(.ms-tbl) { display: block; overflow-x: auto; } .ms-opt { display: none; } .topnav button { padding: 8px 9px; font-size: 14px; } }
 </style>
 </head>
 <body>
 <header class="topbar">
   <h1 id="app-title">The Value Lab</h1>
   <div class="topbar-right">
-    <button class="view-btn" id="view-analysis-btn" onclick="showView('analysis')">개별종목 분석</button>
-    <button class="back-btn" id="view-back" onclick="showView('main')" hidden>← 메인으로</button>
     <button class="refresh-all" id="refresh-all" onclick="refreshAll(this)" title="전체 새로고침 — 모든 카드·스캔(가치·주도·단타·스윙·섹터·브리핑) 새 데이터 재생성">&#8635;</button>
     <span class="risk-banner" id="risk-banner">로딩 중...</span>
     <span class="meta" id="meta">로딩 중...</span>
   </div>
 </header>
-
+<nav class="topnav" aria-label="주 메뉴">
+  <button data-go="today" onclick="goPage('today')">오늘</button>
+  <button data-go="div" onclick="goPage('div')">배당</button>
+  <button data-go="assets" onclick="goPage('assets')">내 자산</button>
+  <button data-go="stocks" onclick="goPage('stocks')">종목</button>
+  <button data-go="data" onclick="goPage('data')">자료</button>
+  <button data-go="more" onclick="goPage('more')">설정·보관</button>
+</nav>
 <div id="view-main">
+<div class="card" data-pg="today">
+  <div class="ms-top"><h2>시장 변화 감지</h2><span><span class="ms-sub" id="ms-at">불러오는 중...</span>
+    <button class="ms-btn" id="ms-alert" onclick="toggleShiftAlert()" hidden></button></span></div>
+  <div id="ms-body" aria-live="polite"></div>
+</div>
+<div class="card" data-pg="more">
+  <h2>보관함</h2>
+  <p class="note">자주 안 쓰는 화면입니다. 기능과 자료는 그대로 있습니다.</p>
+  <button class="ms-btn" onclick="goPage('stocks');selectTab('search');selectSub('daytrading')">단타 조건검색</button>
+  <button class="ms-btn" onclick="selectTab('signals')">일일 시그널</button>
+  <button class="ms-btn" onclick="goPage('data');selectExportTab('arxiv')">arXiv 논문</button>
+</div>
 <!-- 행 0: [🤖 AI 엔진 | 🔌 데이터 소스] 2열 — 왼쪽=브리핑 모델·작업량 선택, 오른쪽=데이터 소스 -->
-<div class="src-row">
+<div class="src-row" data-pg="more">
   <div class="card ai-engine">
     <div class="ae-row ae-row1">
       <span class="ae-info">
@@ -841,22 +898,20 @@
   </div>
 </div>
 <!-- 행 1: 시장 · 경제 3카드(한국·미국·글로벌) — /api/market, 5분 갱신 -->
-<section class="market-grid">
+<section class="market-grid" data-pg="today">
   <div class="card mac-card"><button class="card-refresh" onclick="refreshCard(this, fetchMarket(true))" title="새로고침 — 시세 재요청">&#8635;</button><h2><span>한국</span><span class="mac-date" id="mac-kr-date"></span></h2><div class="mac-rows" id="mac-kr">로딩 중...</div></div>
   <div class="card mac-card"><button class="card-refresh" onclick="refreshCard(this, fetchMarket(true))" title="새로고침 — 시세 재요청">&#8635;</button><h2><span>미국</span><span class="mac-date" id="mac-us-date"></span></h2><div class="mac-rows" id="mac-us">로딩 중...</div></div>
   <div class="card mac-card"><button class="card-refresh" onclick="refreshCard(this, fetchMarket(true))" title="새로고침 — 시세 재요청">&#8635;</button><h2><span>글로벌</span><span class="mac-date" id="mac-gl-date"></span></h2><div class="mac-rows" id="mac-gl">로딩 중...</div></div>
 </section>
 <!-- 행 1.5: 탭(섹터 브리핑 | 산업별 수출 | 증시자금·차입) — 선택 시 아래 영역 전환 -->
-<div class="ind-tabbar">
-  <a class="ind-tab on" data-etab="sector" onclick="selectExportTab('sector')">🗞 섹터 브리핑</a>
+<div class="ind-tabbar" data-pg="data">
   <a class="ind-tab" data-etab="industry" onclick="selectExportTab('industry')">📦 산업별 수출</a>
   <a class="ind-tab" data-etab="funds" onclick="selectExportTab('funds')">💰 증시자금·차입</a>
   <a class="ind-tab" data-etab="semi" onclick="selectExportTab('semi')">🔬 반도체 사이클</a>
   <a class="ind-tab" data-etab="relay" onclick="selectExportTab('relay')">🌗 밤낮 릴레이</a>
   <a class="ind-tab" data-etab="reports" onclick="selectExportTab('reports')">📑 증권사 리포트</a>
-  <a class="ind-tab" data-etab="arxiv" onclick="selectExportTab('arxiv')">📄 arXiv 논문</a>
 </div>
-<div id="sector-section">
+<div id="sector-section" data-pg="today">
   <!-- 섹터/지역 움직임 3카드 — /api/sectors, 5분 갱신 + 이슈 브리핑(온디맨드 claude) -->
   <div class="card brief-bar">
     <span class="brief-title">📰 섹터 이슈 브리핑</span>
@@ -872,7 +927,7 @@
   </section>
 </div>
 <!-- 산업별 수출(관세청 품목별·5년 누적·전년동월비) — /api/industry_history, 탭 선택 시 지연 로드 -->
-<div id="industry-section" hidden>
+<div id="industry-section" data-pg="data" hidden>
   <div class="card mac-card">
     <button class="card-refresh" onclick="refreshCard(this, fetchIndustryHistory(true))" title="새로고침 — 관세청 재요청·이력 갱신">&#8635;</button>
     <h2><span>산업별 수출 <span class="mac-u" style="font-weight:400">· 산업부 주력품목 + 확장 33종</span></span><span class="mac-date" id="indh-date"></span></h2>
@@ -880,7 +935,7 @@
   </div>
 </div>
 <!-- 증시자금·차입(금투협 예탁금/신용융자 + 금융위 시장 대차) — /api/market_funds, 탭 선택 시 지연 로드 -->
-<div id="funds-section" hidden>
+<div id="funds-section" data-pg="data" hidden>
   <div class="card mac-card">
     <button class="card-refresh" onclick="refreshCard(this, fetchMarketFunds(true))" title="새로고침 — 캐시 무시·재요청">&#8635;</button>
     <h2><span>증시자금·차입 <span class="mac-u" style="font-weight:400">· 예탁금(대기자금)·신용거래융자(빚)·대차잔고(빌려간 주식) · 대차 ≠ 공매도</span></span><span class="mac-date" id="fnd-date"></span></h2>
@@ -888,7 +943,7 @@
   </div>
 </div>
 <!-- 반도체 사이클(FRED 반도체 PPI·재고순환 + Naver SOX + DART 재고일수 + KOSIS) — /api/semi_cycle, 탭 선택 시 지연 로드 -->
-<div id="semi-section" hidden>
+<div id="semi-section" data-pg="data" hidden>
   <div class="card mac-card">
     <button class="card-refresh" onclick="refreshCard(this, fetchSemiCycle(true))" title="새로고침 — 캐시 무시·재요청">&#8635;</button>
     <h2><span>반도체 사이클 <span class="mac-u" style="font-weight:400">· 가격(PPI)·재고순환·필라델피아 반도체지수·재고일수 · 사이클 판단 참고(투자권유 아님)</span></span><span class="mac-date" id="semi-date"></span></h2>
@@ -896,7 +951,7 @@
   </div>
 </div>
 <!-- 밤낮 릴레이(코스피200 선물 외인 수급 + 밤 해외 SK하이닉스 + 현물/레버리지 ETF) — /api/night_relay, 탭 선택 시 지연 로드 -->
-<div id="relay-section" hidden>
+<div id="relay-section" data-pg="data" hidden>
   <div class="card mac-card">
     <button class="card-refresh" onclick="refreshCard(this, fetchNightRelay(true))" title="새로고침 — 캐시 무시·재요청">&#8635;</button>
     <h2><span>밤낮 릴레이 <span class="mac-u" style="font-weight:400">· 낮 선물(외국인) → 밤 해외 하이닉스 → 다음날 현물 시퀀스 검증 · 판단 참고(투자권유 아님)</span></span><span class="mac-date" id="relay-date"></span></h2>
@@ -904,7 +959,7 @@
   </div>
 </div>
 <!-- 증권사 리포트(Naver 리서치 산업분석·시황정보 firehose) — /api/broker_reports, 탭 선택 시 지연 로드 + 요약 갱신(온디맨드 claude) -->
-<div id="reports-section" hidden>
+<div id="reports-section" data-pg="data" hidden>
   <div class="card mac-card">
     <button class="card-refresh" onclick="refreshCard(this, fetchBrokerReports(true))" title="새로고침 — 목록 재요청">&#8635;</button>
     <h2><span>증권사 리포트 <span class="mac-u" style="font-weight:400">· 산업분석·시황정보 6개월 · 산업별 탭 · 제목 클릭 시 정리요약 펼침 · 판단 참고(투자권유 아님)</span></span>
@@ -915,7 +970,7 @@
   </div>
 </div>
 <!-- arXiv 주간 논문 브리핑(Obsidian 볼트 노트 읽기) — /api/arxiv_papers, 탭 선택 시 지연 로드 -->
-<div id="arxiv-section" hidden>
+<div id="arxiv-section" data-pg="data" hidden>
   <div class="card mac-card">
     <button class="card-refresh" onclick="refreshCard(this, fetchArxivPapers(true))" title="새로고침 — 볼트 노트 재읽기">&#8635;</button>
     <h2><span>arXiv 논문 브리핑 <span class="mac-u" style="font-weight:400">· 주간 카테고리별 top3(AI/ML·경제·생물의학·물리) · 제목 클릭 시 초록 펼침 · 볼트 자동 수집</span></span></h2>
@@ -927,27 +982,23 @@
 <div id="view-analysis" hidden>
 <!-- 행 2: 좌측 탭(종목검색/주도주/가치주/포지션/시그널/드로다운) → 우측 내용 -->
 <div class="layout">
-  <nav class="sidebar">
-    <button class="nav-btn" data-tab="search">종목분석</button>
-    <button class="nav-btn" data-tab="leaders">주도주</button>
-    <button class="nav-btn" data-tab="screener">가치주</button>
-    <button class="nav-btn" data-tab="dividend">배당주</button>
-    <div class="nav-div"></div>
-    <button class="nav-btn" data-tab="positions">포지션</button>
-    <button class="nav-btn" data-tab="signals">시그널</button>
-    <button class="nav-btn" data-tab="riskev">드로다운</button>
+  <nav class="sidebar" data-pg="assets stocks">
+    <button class="nav-btn" data-tab="search" data-pg="stocks">종목분석</button>
+    <button class="nav-btn" data-tab="leaders" data-pg="stocks">주도주</button>
+    <button class="nav-btn" data-tab="screener" data-pg="stocks">가치주</button>
+    <button class="nav-btn" data-tab="riskev" data-pg="assets">계좌별 보유</button>
+    <button class="nav-btn" data-tab="positions" data-pg="assets">전체 포지션</button>
   </nav>
-  <main class="main">
+  <main class="main"><div id="sync-health" data-pg="div assets"></div>
     <section class="tab-panel" data-tab="search">
       <div class="subtab-bar">
-        <button class="subtab-btn" data-sub="daytrading">단타검색</button>
-        <button class="subtab-btn" data-sub="swing">스윙검색</button>
         <button class="subtab-btn" data-sub="srch">종목검색</button>
+        <button class="subtab-btn" data-sub="chart">차트분석</button>
+        <button class="subtab-btn" data-sub="swing">스윙검색</button>
         <button class="subtab-btn" data-sub="anal">분석요청</button>
         <button class="subtab-btn" data-sub="done">분석완료</button>
         <button class="subtab-btn" data-sub="report">종합 리포트</button>
         <button class="subtab-btn" data-sub="step">STEP 분석</button>
-        <button class="subtab-btn" data-sub="chart">차트분석</button>
       </div>
       <div class="subpanel" data-sub="daytrading">
         <h2>단타 조건검색 <span class="theme-n">일봉 단기 모멘텀·돌파 후보 · 분석요청/차트분석</span></h2>
@@ -1008,7 +1059,8 @@
       <div id="screener">로딩 중...</div>
     </section>
     <section class="tab-panel" data-tab="dividend">
-      <h2>배당주 <span class="theme-n">매월·분기·반기·연 배당 · 종목+ETF · 매월배당 포트폴리오 빌더 + 투자금 계산기</span></h2>
+      <div id="dt-body"><div class="note">배당 추적 불러오는 중...</div></div>
+      <h2>배당주 찾기 <span class="theme-n">매월·분기·반기·연 배당 · 종목+ETF · 매월배당 포트폴리오 빌더 + 투자금 계산기</span></h2>
       <div class="method-note">
         <b>구성</b> 큐레이션 배당 후보(종목·ETF) — 주기(매월/분기/반기/연)·지급월·분류·위험표기는 시드, 현재가·배당수익률·주당배당금은 네이버 라이브 환산.<br>
         <b>매월 배당</b> 월배당 ETF 1종만 있어도 12개월 커버. 후보를 체크하면 월별 커버리지·필요 투자금(목표 월배당 역산)·예상 배당이 계산됩니다(월평균(연 환산) 기준 — 연간 목표를 종목별 균등 분담·세전/세후). 투자 참고용(주문 아님).
@@ -1169,7 +1221,7 @@
 
 <script>
 (function(){
-  var __GEN_AT = "2026-12-25 06:23:06";
+  var __GEN_AT = "2026-12-26 06:24:15";
   var __BROKER_MAP = {"": "broker_reports_all.json", "전체": "broker_reports_all.json", "시황": "broker_reports_0.json", "기타": "broker_reports_1.json", "자동차": "broker_reports_2.json", "에너지": "broker_reports_3.json", "건설": "broker_reports_4.json", "반도체": "broker_reports_5.json", "철강금속": "broker_reports_6.json", "화장품": "broker_reports_7.json", "통신": "broker_reports_8.json", "게임": "broker_reports_9.json", "인터넷포탈": "broker_reports_10.json", "유틸리티": "broker_reports_11.json", "은행": "broker_reports_12.json", "음식료": "broker_reports_13.json", "제약": "broker_reports_14.json", "조선": "broker_reports_15.json", "전기전자": "broker_reports_16.json", "석유화학": "broker_reports_17.json", "항공운송": "broker_reports_18.json", "IT": "broker_reports_19.json", "미디어": "broker_reports_20.json", "유통": "broker_reports_21.json", "증권": "broker_reports_22.json", "지주회사": "broker_reports_23.json", "보험": "broker_reports_24.json", "바이오": "broker_reports_25.json", "해운": "broker_reports_26.json", "섬유의류": "broker_reports_27.json", "금융": "broker_reports_28.json", "타이어": "broker_reports_29.json", "자동차부품": "broker_reports_30.json", "디스플레이": "broker_reports_31.json", "기계": "broker_reports_32.json", "여행": "broker_reports_33.json"};
   var __PRIVATE_RESP = {"available": false, "private": true, "items": [], "note": "공개 저장소 보호를 위해 개인 보유/계좌 정보는 제외되었습니다."};
   var __READONLY_RESP = {"ok": false, "available": false, "error": "정적 GitHub Pages 모드에서는 실행/편집이 비활성화되어 있습니다."};
@@ -1209,6 +1261,7 @@
       var dv = q.get('market') || 'kr';
       return _staticData('dividend_' + dv + '.json');
     }
+    if (p === '/api/market_shift') return _staticData('market_shift.json');
     if (p === '/api/industry_history') return _staticData('industry_history.json');
     if (p === '/api/market_funds') return _staticData('market_funds.json');
     if (p === '/api/night_relay') return _staticData('night_relay.json');
@@ -1241,7 +1294,7 @@
         return _jsonResp({items: matched});
       });
     }
-    if (p === '/api/holdings_brief' || p === '/api/manual_holdings' || p === '/api/dc_holdings' || p === '/api/holdings_dividend') {
+    if (p === '/api/holdings_brief' || p === '/api/manual_holdings' || p === '/api/dc_holdings' || p === '/api/holdings_dividend' || p === '/api/dividend_tracker' || p === '/api/sync_health') {
       return Promise.resolve(_jsonResp(__PRIVATE_RESP));
     }
     if (p.startsWith('/api/technicals/') || p.startsWith('/api/index_technicals/')) {
@@ -4216,6 +4269,7 @@ function fetchMarket(fresh) {
 }
 // ─── 산업별 수출(관세청 품목별·5년 누적·전년동월비) — 탭 지연 로드 ───
 function selectExportTab(which) {
+  if (which !== 'sector' && which !== 'arxiv') _dataTab = which;   // 자료 화면 재방문 시 마지막 탭(보관함의 arXiv 제외)
   ['sector', 'industry', 'funds', 'semi', 'relay', 'reports', 'arxiv'].forEach(function(t){
     var tab = document.querySelector('.ind-tab[data-etab="' + t + '"]');
     var sec = document.getElementById(t + '-section');
@@ -5656,17 +5710,14 @@ function _moveSearchSel(delta) {
 function selectTab(name) {
   document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === name); });
   document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.dataset.tab === name); });
-  try { localStorage.setItem('investTab', name); } catch (e) {}
+  _sigOpen = (name === 'signals');
+  if (name === 'signals') _setPage('more'); else goPage(_TAB_PAGE[name]);   // 다른 묶음의 탭을 열면 상단 메뉴도 따라간다
   if (name === 'dividend') fetchDividend();   // 진입 시 배당 후보 온디맨드 로드(data-loaded 가드)
 }
 (function(){
   document.querySelectorAll('.nav-btn').forEach(function(b){
     b.addEventListener('click', function(){ selectTab(b.dataset.tab); });
   });
-  let initial = 'screener';
-  try { initial = localStorage.getItem('investTab') || 'screener'; } catch (e) {}
-  if (!document.querySelector('.nav-btn[data-tab="' + initial + '"]')) initial = 'screener';
-  selectTab(initial);
 })();
 
 // ─── 종목분석 상단 서브탭 (종목검색 · 종목분석 · 분석완료) ───
@@ -6040,20 +6091,6 @@ function loadStockAnalysis(id, kind, name, stay) {
 }
 
 // ─── 뷰 전환 (메인 ↔ 개별종목 분석) ───
-function showView(v) {
-  var main = document.getElementById('view-main'), an = document.getElementById('view-analysis');
-  if (!main || !an) return;
-  var toAnalysis = (v === 'analysis');
-  main.hidden = toAnalysis; an.hidden = !toAnalysis;
-  var title = document.getElementById('app-title'), back = document.getElementById('view-back');
-  if (title) title.textContent = 'The Value Lab';   // 메인·분석뷰 공통 제목(복귀는 view-back 버튼)
-  if (back) back.hidden = !toAnalysis;
-  var vbtn = document.getElementById('view-analysis-btn');   // 헤더 '개별종목 분석' — 분석뷰에선 숨김(대신 ← 메인으로)
-  if (vbtn) vbtn.hidden = toAnalysis;
-  if (!toAnalysis) _briefClampCheck();   // 메인 복귀 — 분석뷰 동안 비표시(0높이)로 못 잰 '더보기' 재측정
-  window.scrollTo(0, 0);
-}
-
 // ─── 데이터 소스 상태 바 — /api/health, 10분 서버 TTL ───
 var _HEALTH_GLYPH = { up: '●', down: '✕', unknown: '·' };   // 색약 안전 — 글리프 중복
 function renderHealth(d) {
@@ -6188,6 +6225,156 @@ function renderAiEngine(s){
   ap.innerHTML = cur + last;
 }
 
+
+// ─── 상단 메뉴 — 화면 묶음 전환 ───
+var _page = null, _TAB_PAGE = {dividend: 'div', riskev: 'assets', positions: 'assets', search: 'stocks', leaders: 'stocks', screener: 'stocks', signals: 'more'};
+var _PAGE_TAB = {div: 'dividend', assets: 'riskev', stocks: 'search'}, _dataTab = 'funds';
+function _setPage(p) {
+  _page = p;
+  var analysis = !!_PAGE_TAB[p] || (p === 'more' && document.querySelector('.tab-panel.active[data-tab="signals"]') && _sigOpen);
+  document.getElementById('view-main').hidden = !!_PAGE_TAB[p];
+  document.getElementById('view-analysis').hidden = !analysis;
+  document.querySelectorAll('[data-pg]').forEach(function(e){ e.classList.toggle('pg-off', e.getAttribute('data-pg').split(' ').indexOf(p) < 0); });
+  document.querySelectorAll('.topnav button').forEach(function(b){
+    var on = b.getAttribute('data-go') === p; b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  try { localStorage.setItem('investPage', p); } catch (e) {}
+}
+var _sigOpen = false;
+function goPage(p) {
+  _sigOpen = false;
+  if (_PAGE_TAB[p]) {
+    var cur = document.querySelector('.tab-panel.active');
+    if (!cur || _TAB_PAGE[cur.getAttribute('data-tab')] !== p) return selectTab(_PAGE_TAB[p]);
+  }
+  _setPage(p);
+  if (p === 'today') { selectExportTab('sector'); _briefClampCheck(); }
+  if (p === 'data') selectExportTab(_dataTab);
+  if (p === 'div') { fetchTracker(); fetchSyncHealth(); }
+  if (p === 'assets') fetchSyncHealth();
+  window.scrollTo(0, 0);
+}
+
+// ─── 시장 변화 감지 ───
+function _msN(v, unit) {
+  if (v == null) return '<td class="num">-</td>';
+  return '<td class="num">' + (v > 0 ? '▲' : v < 0 ? '▼' : '') + fnum(Math.abs(v), unit === 'bp' ? 0 : 1) + unit + '</td>';
+}
+function _msMarket(title, m) {
+  var h = '<div><div class="ms-hd"><span>' + title + '</span><b class="ms-l' + m.level + '">' + esc(m.label) + '</b>' +
+    (m.trend ? '<span>' + esc(m.trend) + '</span><span class="ms-sub">' + esc(m.since) + '부터 이 단계</span>' : '') + '</div>';
+  if (m.history) {
+    h += '<div class="ms-strip" role="img" aria-label="최근 60거래일 단계">' + m.history.map(function(x){
+      return '<i class="s' + x.l + '" title="' + esc(x.d) + ' ' + ['안정', '주의', '경고'][x.l] + '"></i>'; }).join('') + '</div>' +
+      '<div class="ms-sub">최근 60거래일 · 지난 4년 비중 안정 ' + m.share[0] + '% / 주의 ' + m.share[1] + '% / 경고 ' + m.share[2] + '%</div>';
+    if (m.past) h += '<div class="ms-sub">과거 같은 단계였던 ' + m.past.days + '일의 20거래일 뒤 지수는 중앙값 ' + (m.past.median > 0 ? '+' : '') + m.past.median +
+      '%, 최악 ' + m.past.low + '%, 오른 비율 ' + m.past.up + '% (참고 통계, 예측 아님)</div>';
+  }
+  h += '<table class="ms-tbl"><tr><th>지표</th><th class="num">현재</th><th class="num">전일비</th><th class="num">5일</th><th class="num ms-opt">1개월</th><th class="num ms-opt">1년</th></tr>';
+  m.rows.forEach(function(r){
+    h += '<tr title="기준 ' + esc(r.at) + '"><td>' + esc(r.name) + (r.level ? ' <b class="ms-l' + r.level + '">' + ['', '주의', '경고'][r.level] + '</b>' : '') +
+      (r.shock ? ' <b class="ms-l1">' + esc(r.shock.text) + '</b>' : '') + (r.why ? '<div class="ms-why">' + esc(r.why) + '</div>' : '') +
+      '</td><td class="num">' + fnum(r.value, 2) + '</td>' + _msN(r.d1, r.unit) + _msN(r.w1, r.unit) +
+      _msN(r.m1, r.unit).replace('class="num"', 'class="num ms-opt"') + _msN(r.y1, r.unit).replace('class="num"', 'class="num ms-opt"') + '</tr>';
+  });
+  h += '</table>';
+  if (m.missing.length) h += '<div class="ms-l1">받지 못한 지표: ' + esc(m.missing.join(', ')) + '</div>';
+  return h + '</div>';
+}
+function renderShift(d) {
+  var el = document.getElementById('ms-body'), at = document.getElementById('ms-at'), b = document.getElementById('ms-alert');
+  if (!d || !d.us || !d.kr) { at.textContent = '조회 실패'; el.innerHTML = '<div class="note">시장 자료를 받지 못했습니다. 1분 뒤 다시 시도합니다.</div>'; return; }
+  at.textContent = d.generated_at + ' · 1분마다 갱신';
+  if (d.alert != null) { b.hidden = false; b.textContent = d.alert ? 'Slack 알림 끄기' : 'Slack 알림 켜기'; b.setAttribute('data-on', d.alert ? '1' : ''); }
+  var checks = (d.us.checks || []).concat(d.kr.checks || []).filter(function(x, i, a){ return a.indexOf(x) === i; });
+  el.innerHTML = '<div class="ms-grid">' + _msMarket('미국', d.us) + _msMarket('한국', d.kr) + '</div><div class="ms-grid" style="margin-top:14px">' +
+    '<div><h2>최근 10거래일에 바뀐 것</h2><ul class="ms-list">' + (d.events.map(function(e){
+      return '<li><span class="d">' + esc(e.date.slice(5)) + '</span>' + esc(e.name) + ' <b class="' + (e.worse ? 'ms-l1' : 'ms-l0') + '">' + esc(e.what) + '</b> <span class="ms-why">' + esc(e.why) + '</span></li>';
+    }).join('') || '<li>단계가 바뀐 지표가 없습니다.</li>') + '</ul></div>' +
+    '<div><h2>지금 확인할 것</h2><ul class="ms-list">' + (checks.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') || '<li>경계할 지표가 없습니다.</li>') +
+    '</ul><div class="ms-sub">일반적인 점검 항목이며 매매 권유가 아닙니다. 시세는 지연될 수 있습니다.</div></div></div>';
+}
+function fetchShift() { return fetch('/api/market_shift').then(function(r){ return r.json(); }).then(renderShift).catch(function(){ renderShift(null); }); }
+function _postJson(url, body) {
+  return fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || '저장 실패'); return j; }); });
+}
+function toggleShiftAlert() {
+  var on = !document.getElementById('ms-alert').getAttribute('data-on');
+  _postJson('/api/market_alert', {enabled: on}).then(fetchShift).catch(function(e){ document.getElementById('ms-at').textContent = e.message; });
+}
+
+// ─── 배당 추적 ───
+var _dtItems = null;
+function fetchTracker() {
+  return fetch('/api/dividend_tracker').then(function(r){ return r.json(); }).then(renderTracker)
+    .catch(function(){ renderTracker({available: false, note: '배당 추적을 불러오지 못했습니다'}); });
+}
+function _dtBars(items, label) {   // items: [{l, v, t}]
+  var mx = Math.max.apply(null, items.map(function(x){ return x.v; }).concat([1e-9]));
+  return '<div class="dt-bars" role="img" aria-label="' + esc(label) + '">' + items.map(function(x){
+    return '<div title="' + esc(x.t) + '"><i style="height:' + (x.v / mx * 100).toFixed(1) + '%"></i></div>'; }).join('') +
+    '</div><div class="dt-axis"><span>' + esc(items[0].l) + '</span><span>' + esc(items[items.length - 1].l) + '</span></div>';
+}
+function _dtRow(r) {
+  var usd = r.currency === 'USD', px = function(v, d){ return v == null ? '-' : (usd ? '$' : '') + fnum(v, d == null ? (usd ? 2 : 0) : d) + (usd ? '' : '원'); };
+  var pc = function(v){ return v == null ? '-' : (v > 0 ? '+' : '') + v + '%'; };
+  var h = '<div class="card"><div class="ms-hd"><b>' + esc(r.symbol) + '</b><span class="ms-sub">' + esc(r.name) + ' · ' + fnum(r.shares, 0) + '주 · ' + px(r.price) + ' (' + esc(r.price_date) + ')</span></div>';
+  h += '<div class="dt-kpi"><div><span>평가액</span><b>' + fnum(r.value_krw / 10000, 0) + '만원</b></div>' +
+    '<div><span>월평균 세후 분배금</span><b>' + _won0(r.net_krw / 12) + '</b></div>' +
+    '<div><span>최근 1년 분배율</span><b>' + r.yield_pct + '%</b>' + (r.yoc_pct != null ? '<span>내 단가 기준 ' + r.yoc_pct + '%</span>' : '') + '</div>' +
+    '<div><span>1년 분배금 증감</span><b>' + pc(r.ttm_chg_pct) + '</b><span>주당 ' + px(r.ttm, usd ? 2 : 0) + '</span></div>' +
+    '<div><span>다음 배당락(추정)</span><b>' + esc(r.next_ex || '-') + '</b>' + (r.last ? '<span>직전 ' + esc(r.last.date) + ' ' + px(r.last.amount, usd ? 3 : 0) + '</span>' : '') + '</div>' +
+    (r.pnl_pct != null ? '<div><span>주가 손익</span><b>' + pc(r.pnl_pct) + '</b></div>' : '') + '</div>';
+  h += '<div class="ms-grid"><div>';
+  if (r.divs.length) h += '<h2>주당 분배금 최근 ' + r.divs.length + '회</h2>' + _dtBars(r.divs.map(function(d){ return {l: d.d, v: d.a, t: d.d + ' · ' + px(d.a, usd ? 3 : 0)}; }), '주당 분배금 추이');
+  h += '<h2 style="margin-top:12px">분배금만 볼 때 놓치는 것</h2><table class="ms-tbl"><tr><th>기간</th><th class="num">주가만</th><th class="num">분배금 재투자</th>' + (r.returns[0].bench != null ? '<th class="num">QQQ</th>' : '') + '</tr>' +
+    r.returns.map(function(x){ return '<tr><td>' + x.years + '년</td><td class="num">' + pc(x.price) + '</td><td class="num">' + pc(x.total) + '</td>' + (r.returns[0].bench != null ? '<td class="num">' + pc(x.bench) + '</td>' : '') + '</tr>'; }).join('') + '</table></div>';
+  h += '<div><h2>계속 모으면 (매달 ' + fnum(r.monthly_add || 0, 0) + '주)</h2><table class="ms-tbl"><tr><th>시점</th><th class="num">수량</th><th class="num">월평균 세후</th></tr>' +
+    r.plan.map(function(p){ return '<tr><td>' + (p.years ? p.years + '년 뒤' : '지금') + '</td><td class="num">' + fnum(p.shares, 0) + '주</td><td class="num">' + _won0(p.net_month_krw) + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="ms-sub">분배금과 환율이 지금과 같다고 가정한 값입니다. 커버드콜 분배금은 달마다 크게 변합니다.</div>' +
+    r.limit_shares.map(function(l){ return '<div class="ms-sub">이 종목만으로 ' + esc(l.name) + '을 넘는 수량은 약 ' + fnum(l.shares, 0) + '주</div>'; }).join('') + '</div></div>';
+  return h + '</div>';
+}
+function renderTracker(d) {
+  var el = document.getElementById('dt-body'); if (!el) return;
+  if (!d.available) { el.innerHTML = '<div class="note">' + esc(d.note || d.error || '표시할 수 없습니다') + '</div>'; return; }
+  _dtItems = d.items;
+  var t = d.total, h = '<div class="card"><div class="ms-top"><h2>내 배당</h2><span><span class="ms-sub">' + esc(d.generated_at) + ' · 환율 ' + fnum(d.fx, 1) + '원</span> <button class="ms-btn" onclick="editTracker()">보유 수량 편집</button></span></div>';
+  if (d.assumed) h += '<div class="sync-warn">JEPQ 500주로 가정한 화면입니다. 정확한 수량, 평균단가, 매달 살 수량을 「보유 수량 편집」에 넣어 주세요.</div>';
+  if (d.failed.length) h += '<div class="sync-warn">시세를 받지 못해 합계에서 빠진 종목: ' + esc(d.failed.join(', ')) + '</div>';
+  h += '<div id="dt-edit"></div><div class="dt-kpi"><div><span>월평균 세후</span><b>' + _won0(t.net_krw / 12) + '</b></div><div><span>연간 세후</span><b>' + _won0(t.net_krw) + '</b></div><div><span>연간 세전</span><b>' + _won0(t.gross_krw) + '</b></div><div><span>평가액</span><b>' + fnum(t.value_krw / 10000, 0) + '만원</b></div></div>';
+  h += '<div class="ms-grid"><div><h2>월별 예상 세후 분배금 (지급월 추정)</h2>' + _dtBars(t.months.map(function(v, i){ return {l: (i + 1) + '월', v: v, t: (i + 1) + '월 · ' + _won0(v)}; }), '월별 예상 분배금') + '</div><div>' +
+    t.limits.map(function(l){ return '<div>' + esc(l.name) + ' <b>' + l.pct + '%</b> <span class="ms-sub">연 ' + fnum(l.limit / 10000, 0) + '만원</span><div class="dt-lim"><i class="' + (l.pct >= 80 ? 'hot' : '') + '" style="width:' + Math.min(100, l.pct) + '%"></i></div></div>'; }).join('') +
+    '<div class="ms-sub">여기 넣은 종목의 세전 배당만 셉니다. 예금 이자와 다른 계좌 배당은 더해서 보세요. 연금·ISA 계좌 보유분은 이 기준에 들어가지 않으니 넣지 마세요.</div></div></div></div>';
+  el.innerHTML = h + d.rows.map(_dtRow).join('');
+}
+function _dtLine(i) {
+  var f = function(k, l, tp){ return '<label>' + l + '<input data-k="' + k + '" type="' + tp + '"' + (tp === 'number' ? ' min="0" step="any"' : '') + ' value="' + esc(i[k] == null ? '' : i[k]) + '"></label>'; };
+  return '<div class="dt-edit dt-line">' + f('symbol', '종목코드', 'text') + f('shares', '수량', 'number') + f('avg_price', '평균단가', 'number') + f('monthly_add', '매달 추가', 'number') +
+    '<button class="ms-btn" onclick="this.parentNode.remove()">빼기</button></div>';
+}
+function editTracker() {
+  document.getElementById('dt-edit').innerHTML = '<div class="ms-sub">미국은 티커(JEPQ, SCHD), 국내는 6자리 코드(458730). 평균단가는 종목 통화 기준이며 비워 둘 수 있습니다.</div><div id="dt-lines">' + _dtItems.map(_dtLine).join('') + '</div>' +
+    '<button class="ms-btn" onclick="document.getElementById(\'dt-lines\').insertAdjacentHTML(\'beforeend\', _dtLine({}))">종목 추가</button> <button class="ms-btn" onclick="saveTracker()">저장</button> <button class="ms-btn" onclick="fetchTracker()">취소</button> <span class="ms-l1" id="dt-msg" role="alert"></span>';
+}
+function saveTracker() {
+  var items = [].map.call(document.querySelectorAll('.dt-line'), function(row){
+    var o = {}; row.querySelectorAll('input').forEach(function(i){ var k = i.getAttribute('data-k'); o[k] = k === 'symbol' ? i.value : (i.value === '' ? null : Number(i.value)); }); return o; });
+  _postJson('/api/dividend_tracker', {items: items}).then(fetchTracker).catch(function(e){ document.getElementById('dt-msg').textContent = e.message; });
+}
+
+// ─── 계좌 연동 상태 ───
+function fetchSyncHealth() {
+  return fetch('/api/sync_health').then(function(r){ return r.json(); }).then(function(d){
+    document.getElementById('sync-health').innerHTML = (d.stale || []).length ? '<div class="sync-warn"><b>아래 보유 자료는 최신이 아닙니다.</b><ul class="ms-list">' + d.stale.map(function(s){
+      return '<li>' + esc(s.name) + ' — 마지막 성공 ' + esc(s.last_ok || '없음') + (s.days != null ? ' (' + s.days + '일 전)' : '') + '<div class="ms-why">' + esc(s.cause) + '</div></li>'; }).join('') + '</ul></div>' : '';
+  }).catch(function(){});
+}
+fetchShift();
+setInterval(function(){ if (_page === 'today' && !document.hidden) fetchShift(); }, 60000);
+setInterval(function(){ if (_page === 'div' && !document.hidden && !document.querySelector('.dt-line')) fetchTracker(); }, 600000);
 fetchStatus();
 setInterval(fetchStatus, 10000);
 fetchMarket().then(function(){ return fetchMarket(true); });   // 첫 페인트=캐시(즉시) 후 백그라운드 fresh — 최신 관측일·데이터로 갱신(stale-while-revalidate)
@@ -6205,6 +6392,11 @@ window.addEventListener('resize', function(){ clearTimeout(_briefRzT); _briefRzT
 fetch('/api/refresh_all_status').then(function(r){ return r.json(); }).then(function(s){
   if (s && s.state === 'running') { _refreshAllSeen = true; _refreshAllPollStart(); }
 }).catch(function(){});
+// 첫 화면 — 마지막에 본 묶음, 처음이면 「오늘」
+(function(){
+  var p = null; try { p = localStorage.getItem('investPage'); } catch (e) {}
+  goPage(document.querySelector('.topnav [data-go="' + p + '"]') ? p : 'today');
+})();
 </script>
 </body>
 </html>
